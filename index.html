@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jazari | Hands-off maintenance for small fleets</title>
+  <meta name="description" content="Jazari watches every vehicle in your fleet, decides when it needs service, books it with your own mechanic and sends them the data. You just approve." />
+  <meta property="og:title" content="Jazari | Hands-off maintenance for small fleets" />
+  <meta property="og:description" content="We don't just tell you a truck needs work. We book it, and your mechanic gets the data." />
+  <meta property="og:url" content="https://jazariai.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1d0f2e" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --plum-950:#120a1d;--plum-900:#1d0f2e;--plum-850:#24133a;--plum-800:#2a1645;--plum-700:#3a2656;
+      --violet:#7b4cd8;--violet-strong:#6a3fcc;--violet-soft:#ece4fb;
+      --brass:#c9a25a;--brass-deep:#a5803c;--brass-soft:#f6ecd8;
+      --on-dark:#f4eefc;--on-dark-mute:#c7b8de;
+      --bg:#fbf9fe;--panel:#fff;--panel-2:#f3eefa;--ink:#1d1030;--mute:#5d4f73;--line:#e2d9ef;
+      --ok-bg:#dff3e8;--ok-ink:#0f5132;--watch-bg:#fbefd4;--watch-ink:#6b4a00;--act-bg:#f9dcdc;--act-ink:#7a1414;
+      --display:"Reem Kufi","Space Grotesk",system-ui,sans-serif;
+      --text:"Space Grotesk",system-ui,-apple-system,sans-serif;
+      --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    img,svg{display:block}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+    h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
+    h1{font-size:clamp(40px,6vw,66px);letter-spacing:-.01em}
+    h2{font-size:clamp(30px,4vw,42px)}
+    h3{font-size:21px}
+    p{margin:0}
+    .eyebrow{font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-brass{background:var(--brass);color:var(--plum-900)}
+    .btn-brass:hover{background:#d6b26c}
+    .btn-ghost{border:1px solid rgba(244,238,252,.3);color:var(--on-dark)}
+    .btn-ghost:hover{background:rgba(244,238,252,.08)}
+    .btn-violet{background:var(--violet-strong);color:#fff}
+
+    /* Header + hero */
+    .hero{background:radial-gradient(1200px 600px at 80% -10%,#3b1f66 0%,transparent 60%),linear-gradient(180deg,var(--plum-900),var(--plum-950));color:var(--on-dark);padding-bottom:96px;overflow:hidden}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+    .lockup{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .wordmark{font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:.01em}
+    .navlinks{display:flex;gap:28px;align-items:center;font-size:15px}
+    .navlinks a{text-decoration:none;color:var(--on-dark-mute)}
+    .navlinks a:hover{color:var(--on-dark)}
+    .navlinks .btn{padding:10px 18px;font-size:15px;color:var(--plum-900)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:56px}
+    .hero h1 em{font-style:normal;color:var(--brass)}
+    .lede{font-size:20px;color:var(--on-dark-mute);margin:22px 0 32px;max-width:34ch}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-note{margin-top:22px;font:400 14px var(--mono);color:var(--on-dark-mute)}
+
+    /* Jaz phone card */
+    .device{background:linear-gradient(180deg,#2d1a4a,#22133a);border:1px solid #3d2a5c;border-radius:28px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+    .device-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #3d2a5c}
+    .device-top b{font-weight:600}
+    .device-top small{display:block;color:var(--on-dark-mute);font-size:12px}
+    .fleet{display:grid;gap:8px;margin:16px 0}
+    .veh{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 14px;font-size:15px}
+    .veh span:first-child small{display:block;color:var(--on-dark-mute);font:12px var(--mono)}
+    .pill{font:500 12px/1 var(--mono);padding:6px 10px;border-radius:999px;letter-spacing:.04em}
+    .ok{background:var(--ok-bg);color:var(--ok-ink)}
+    .watch{background:var(--watch-bg);color:var(--watch-ink)}
+    .act{background:var(--act-bg);color:var(--act-ink)}
+    .bubble{background:var(--on-dark);color:var(--ink);border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:15px}
+    .bubble b{font-weight:600}
+    .bubble-actions{display:flex;gap:8px;margin-top:12px}
+    .bubble-actions span{flex:1;text-align:center;padding:9px;border-radius:10px;font-weight:600;font-size:14px}
+    .approve{background:var(--violet-strong);color:#fff}
+    .later{background:var(--panel-2);color:var(--ink)}
+
+    /* Sections */
+    section{padding:96px 0}
+    .section-head{max-width:640px;margin-bottom:48px}
+    .section-head p{color:var(--mute);margin-top:14px;font-size:19px}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+    .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+    .step .num{font:500 13px var(--mono);color:var(--violet-strong);display:block;margin-bottom:18px}
+    .step h3{margin-bottom:10px}
+    .step p{color:var(--mute);font-size:16px}
+
+    .band{background:var(--panel-2)}
+    .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .role{background:var(--panel);border-radius:var(--radius);padding:30px;border:1px solid var(--line)}
+    .role .icon{width:44px;height:44px;border-radius:12px;background:var(--violet-soft);display:grid;place-items:center;margin-bottom:18px}
+    .role h3{margin-bottom:10px}
+    .role ul{margin:14px 0 0;padding:0;list-style:none;color:var(--mute);font-size:16px}
+    .role li{padding:6px 0 6px 22px;position:relative}
+    .role li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px;background:var(--brass);transform:rotate(45deg)}
+
+    .jaz{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+    .chat{display:grid;gap:12px}
+    .msg{max-width:88%;padding:14px 16px;border-radius:16px;font-size:16px}
+    .msg.me{justify-self:end;background:var(--violet-strong);color:#fff;border-bottom-right-radius:4px}
+    .msg.bot{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
+    .msg .who{display:block;font:500 12px var(--mono);color:var(--brass-deep);margin-bottom:4px}
+    .jaz-copy p{color:var(--mute);font-size:19px;margin-top:16px}
+
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .compare div{border-radius:var(--radius);padding:30px}
+    .compare .them{background:var(--panel);border:1px solid var(--line)}
+    .compare .us{background:var(--plum-900);color:var(--on-dark)}
+    .compare h3{margin-bottom:14px}
+    .compare ul{margin:0;padding-left:20px}
+    .compare li{padding:5px 0}
+    .compare .them li{color:var(--mute)}
+
+    .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .promise div{padding:26px;border-top:3px solid var(--brass)}
+    .promise h3{margin-bottom:8px}
+    .promise p{color:var(--mute);font-size:16px}
+
+    .pilot{background:linear-gradient(135deg,var(--plum-800),var(--plum-950));color:var(--on-dark);border-radius:28px;padding:64px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+    .pilot p{color:var(--on-dark-mute);margin-top:16px;font-size:19px}
+    .pilot .facts{font:400 15px/2 var(--mono);color:var(--on-dark-mute)}
+    .pilot .facts b{color:var(--brass);font-weight:500}
+
+    footer{padding:48px 0 64px;color:var(--mute);font-size:15px}
+    .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:32px}
+    .foot .lockup .wordmark{font-size:22px;color:var(--ink)}
+
+    @media (max-width:900px){
+      .hero-grid,.jaz,.pilot{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .roles,.promise,.compare{grid-template-columns:1fr}
+      .navlinks a:not(.btn){display:none}
+      .pilot{padding:40px 28px}
+      section{padding:72px 0}
+    }
+    @media (max-width:560px){.steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="lockup" href="/" aria-label="Jazari home">
+        <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark">Jazari</span>
+      </a>
+      <div class="navlinks">
+        <a href="#how">How it works</a>
+        <a href="#who">Who it's for</a>
+        <a href="#jaz">Meet Jaz</a>
+        <a class="btn btn-brass" href="#pilot">Join the pilot</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Maintenance for small fleets</p>
+        <h1 style="margin-top:18px">Your fleet's maintenance, <em>handled.</em></h1>
+        <p class="lede">Jazari watches every vehicle, decides when it needs service, books it with your own mechanic and sends them the data. You just approve.</p>
+        <div class="cta-row">
+          <a class="btn btn-brass" href="#pilot">Join the pilot</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Built for mixed-brand fleets of 5 to 50 vehicles.</p>
+      </div>
+
+      <div class="device" role="img" aria-label="Example of the Jazari app: a fleet list with OK, Watch and Act status, and Jaz asking the owner to approve a booking">
+        <div class="device-top">
+          <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+          <div><b>Jaz</b><small>Weekly fleet check</small></div>
+        </div>
+        <div class="fleet">
+          <div class="veh"><span>Truck 1<small>2021 F-150</small></span><span class="pill ok">OK</span></div>
+          <div class="veh"><span>Truck 2<small>2019 Ram 2500</small></span><span class="pill watch">WATCH</span></div>
+          <div class="veh"><span>Van 3<small>2020 Transit</small></span><span class="pill ok">OK</span></div>
+          <div class="veh"><span>Truck 4<small>2018 Silverado</small></span><span class="pill act">ACT</span></div>
+        </div>
+        <div class="bubble">
+          <b>Truck 4</b> is showing a misfire pattern on cylinder 3 before any check-engine light. I can book it with your mechanic Thursday at 8 AM and send them the data.
+          <div class="bubble-actions"><span class="approve">Approve</span><span class="later">Not now</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 style="margin-top:14px">We don't just tell you a truck needs work. We book it.</h2>
+        <p>Other tools hand you a dashboard and an alert. Jazari takes the job off your plate, from the first warning sign to the finished repair.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h3>Plug in</h3><p>A small adapter goes in each vehicle's diagnostic port. No wiring, no GPS tracking, works on any brand.</p></div>
+        <div class="step"><span class="num">02</span><h3>Jaz watches</h3><p>Every vehicle gets a simple call each week: OK, Watch or Act, based on known failure patterns for that exact model.</p></div>
+        <div class="step"><span class="num">03</span><h3>You approve</h3><p>When something needs work, Jaz books it with the mechanic you already trust. You tap approve, and that's it.</p></div>
+        <div class="step"><span class="num">04</span><h3>Your mechanic gets the data</h3><p>The shop receives a clear data packet before the truck arrives, and notes what they found and fixed when it's done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who it's for</p>
+        <h2 style="margin-top:14px">One system for everyone who touches the truck.</h2>
+      </div>
+      <div class="roles">
+        <div class="role">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6a3fcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+          <h3>Owners</h3>
+          <p style="color:var(--mute);font-size:16px">For the business with trucks and no fleet manager.</p>
+          <ul><li>One weekly report for the whole fleet</li><li>Approve repairs in one tap</li><li>Fewer breakdowns and surprise tow bills</li></ul>
+        </div>
+        <div class="role">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6a3fcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M5 17l5-4M19 17l-5-4"/></svg></div>
+          <h3>Drivers</h3>
+          <p style="color:var(--mute);font-size:16px">Nothing to learn and nothing to remember.</p>
+          <ul><li>Join with an invite code from the owner</li><li>Quick walkaround photos when asked</li><li>No location tracking</li></ul>
+        </div>
+        <div class="role">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6a3fcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <h3>Mechanics</h3>
+          <p style="color:var(--mute);font-size:16px">Keep your customers, get better information.</p>
+          <ul><li>Bookings from fleets you already serve</li><li>Sensor data before the truck arrives</li><li>A three-field close-out, no new software</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jaz">
+    <div class="wrap jaz">
+      <div class="jaz-copy">
+        <p class="eyebrow">Meet Jaz</p>
+        <h2 style="margin-top:14px">The AI that runs maintenance for you.</h2>
+        <p>Jaz talks to owners, drivers and mechanics in plain language. Ask what's going on with a truck, what a repair will involve, or what's due next month.</p>
+        <p>Jaz is named for Ismail al-Jazari, the 12th-century engineer who wrote the book on machines that look after themselves.</p>
+      </div>
+      <div class="chat" aria-label="Example conversation with Jaz">
+        <div class="msg me">Why is Truck 2 on Watch?</div>
+        <div class="msg bot"><span class="who">JAZ</span>Its coolant temperature has been running hotter on long climbs for two weeks. That's an early sign on this engine. Nothing to book yet; I'll flag it if it keeps rising.</div>
+        <div class="msg me">OK. Anything due this month?</div>
+        <div class="msg bot"><span class="who">JAZ</span>Van 3 is due for an oil change in about 400 miles. Want me to book it with the Truck 4 visit on Thursday?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why Jazari</p>
+        <h2 style="margin-top:14px">Made for the fleets the big platforms skip.</h2>
+      </div>
+      <div class="compare">
+        <div class="them">
+          <h3>Typical fleet telematics</h3>
+          <ul><li>Priced per vehicle for big fleets</li><li>Alerts after the check-engine light</li><li>A dashboard someone has to watch</li><li>Often limited to one vehicle brand</li></ul>
+        </div>
+        <div class="us">
+          <h3>Jazari</h3>
+          <ul><li>Built for 5 to 50 mixed-brand vehicles</li><li>Watches for known failure patterns early</li><li>Books the repair with your own mechanic</li><li>A weekly report you can read in a minute</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our data promise</p>
+        <h2 style="margin-top:14px">Your data stays yours.</h2>
+      </div>
+      <div class="promise">
+        <div><h3>No GPS</h3><p>Distance and speed come from the vehicle itself. We don't track where your drivers go.</p></div>
+        <div><h3>Never sold</h3><p>We don't sell your vehicle or driver data to anyone.</p></div>
+        <div><h3>Delete anytime</h3><p>Remove a vehicle or your whole account, and its data goes with it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilot" style="padding-top:24px">
+    <div class="wrap">
+      <div class="pilot">
+        <div>
+          <p class="eyebrow" style="color:var(--brass)">Pilot program</p>
+          <h2 style="margin-top:14px">Now enrolling our first fleets.</h2>
+          <p>Run a business with 5 to 50 trucks or vans? Join the pilot and let Jaz take maintenance off your plate. Tell us a little about your fleet and we'll be in touch.</p>
+          <div class="cta-row" style="margin-top:28px">
+            <a class="btn btn-brass" href="mailto:hello@jazariai.com?subject=Jazari%20pilot&amp;body=Company%3A%0AHow%20many%20vehicles%3A%0AMakes%20and%20models%3A%0AWho%20services%20them%3A%0A">Email hello@jazariai.com</a>
+          </div>
+        </div>
+        <div class="facts">
+          <div><b>Fleet size</b> 5 to 50 vehicles</div>
+          <div><b>Brands</b> any mix</div>
+          <div><b>Install</b> plug-in adapter</div>
+          <div><b>Your mechanic</b> stays your mechanic</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="lockup" href="/" aria-label="Jazari home">
+      <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="wordmark">Jazari</span>
+    </a>
+    <span>Hands-off maintenance for small fleets.</span>
+    <span>&copy; <span id="yr">2026</span> Jazari &middot; <a href="mailto:hello@jazariai.com">hello@jazariai.com</a></span>
+  </div>
+</footer>
+
+<!-- The Jazari mark: brass gear, violet eight-point star, heartbeat line -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="mark">
+      <g fill="#c9a25a">
+        <circle cx="50" cy="50" r="38"/>
+        <rect id="tooth" x="45" y="4" width="10" height="12" rx="2"/>
+        <use href="#tooth" transform="rotate(30 50 50)"/><use href="#tooth" transform="rotate(60 50 50)"/><use href="#tooth" transform="rotate(90 50 50)"/>
+        <use href="#tooth" transform="rotate(120 50 50)"/><use href="#tooth" transform="rotate(150 50 50)"/><use href="#tooth" transform="rotate(180 50 50)"/>
+        <use href="#tooth" transform="rotate(210 50 50)"/><use href="#tooth" transform="rotate(240 50 50)"/><use href="#tooth" transform="rotate(270 50 50)"/>
+        <use href="#tooth" transform="rotate(300 50 50)"/><use href="#tooth" transform="rotate(330 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="31" fill="#2a1645"/>
+      <g fill="#7b4cd8">
+        <rect x="31" y="31" width="38" height="38" rx="2"/>
+        <rect x="31" y="31" width="38" height="38" rx="2" transform="rotate(45 50 50)"/>
+      </g>
+      <polyline points="27,52 39,52 44,40 50,62 56,46 60,52 73,52" fill="none" stroke="#f4eefc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+</body>
+</html>
