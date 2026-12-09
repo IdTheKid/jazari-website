@@ -127,6 +127,12 @@
     .pilot p{color:var(--on-dark-mute);margin-top:16px;font-size:19px}
     .pilot .facts{font:400 15px/2 var(--mono);color:var(--on-dark-mute)}
     .pilot .facts b{color:var(--brass);font-weight:500}
+    .pilot-pro h2{font-family:var(--text);font-weight:600;letter-spacing:-.02em;margin-top:14px}
+    .pilot-pro p{font-size:18px;line-height:1.65}
+    .pilot-pro .facts{font:inherit;margin:0;border-top:1px solid rgba(244,238,252,.14)}
+    .pilot-pro .facts div{padding:14px 0;border-bottom:1px solid rgba(244,238,252,.14)}
+    .pilot-pro .facts dt{font:500 12px var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+    .pilot-pro .facts dd{margin:4px 0 0;font:500 16px var(--text);color:var(--on-dark)}
 
     footer{padding:48px 0 64px;color:var(--mute);font-size:15px}
     .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:32px}
@@ -419,21 +425,21 @@
 
   <section id="join">
     <div class="wrap" data-aud="personal">
-      <div class="pilot">
+      <div class="pilot pilot-pro">
         <div>
-          <p class="eyebrow" style="color:var(--brass)">Personal beta</p>
-          <h2 style="margin-top:14px">Try Jazari on your own car.</h2>
-          <p>The Jazari app is in beta on iPhone. Tell us what you drive and we'll send you an invite.</p>
+          <p class="eyebrow" style="color:var(--brass)">Jazari Personal &middot; Early access</p>
+          <h2>Bring Jazari to your vehicle.</h2>
+          <p>Jazari for iPhone is currently available through a private beta. Share a few details about your vehicle and we will send you an invitation as places open.</p>
           <div class="cta-row" style="margin-top:28px">
-            <a class="btn btn-brass" href="mailto:hello@jazariai.com?subject=Jazari%20personal%20beta&amp;body=Phone%20(iPhone%20or%20Android)%3A%0ACar%20(year%2C%20make%2C%20model)%3A%0A">Email hello@jazariai.com</a>
+            <a class="btn btn-brass" href="mailto:hello@jazariai.com?subject=Jazari%20Personal%20early%20access&amp;body=Phone%20(iPhone%20or%20Android)%3A%0AVehicle%20(year%2C%20make%2C%20model)%3A%0A">Request early access</a>
           </div>
         </div>
-        <div class="facts">
-          <div><b>Price</b> free</div>
-          <div><b>Cars</b> yours or your family's</div>
-          <div><b>Install</b> plug-in Bluetooth adapter</div>
-          <div><b>Location</b> never tracked</div>
-        </div>
+        <dl class="facts">
+          <div><dt>Pricing</dt><dd>Free for personal use</dd></div>
+          <div><dt>Vehicles</dt><dd>Your own and your household's</dd></div>
+          <div><dt>Setup</dt><dd>Plug-in Bluetooth OBD-II adapter</dd></div>
+          <div><dt>Privacy</dt><dd>No location tracking</dd></div>
+        </dl>
       </div>
     </div>
     <div class="wrap" data-aud="business">
