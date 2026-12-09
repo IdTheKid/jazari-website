@@ -312,12 +312,19 @@
     <div class="wrap jaz">
       <div class="jaz-copy">
         <p class="eyebrow">Meet Jaz</p>
-        <h2 style="margin-top:14px">The AI that runs maintenance for you.</h2>
-        <p>Jaz talks to owners, drivers and mechanics in plain language. Ask what's going on with a truck, what a repair will involve, or what's due next month.</p>
+        <h2 style="margin-top:14px">The AI that looks after maintenance for you.</h2>
+        <p data-aud="business">Jaz talks to owners, drivers and mechanics in plain language. Ask what's going on with a truck, what a repair will involve, or what's due next month.</p>
+        <p data-aud="personal">Jaz talks to you in plain language. Ask what a noise means, what a repair will involve, or what's due next on your car.</p>
         <p>Jaz comes with Personal Plus and Pro, and Business Team and Fleet.</p>
         <p>Jaz is named for Ismail al-Jazari, the 12th-century engineer who wrote the book on machines that look after themselves.</p>
       </div>
-      <div class="chat" aria-label="Example conversation with Jaz">
+      <div class="chat" aria-label="Example conversation with Jaz" data-aud="personal">
+        <div class="msg me">Is that squeal when I brake anything to worry about?</div>
+        <div class="msg bot"><span class="who">JAZ</span>Your braking looks normal in the data, and squeal is common on cold mornings. If it keeps up once the brakes are warm, have your pads checked. Want me to add it to your next oil change visit?</div>
+        <div class="msg me">Yes, please.</div>
+        <div class="msg bot"><span class="who">JAZ</span>Done. I'll send your mechanic your car's recent data so they know what to look for.</div>
+      </div>
+      <div class="chat" aria-label="Example conversation with Jaz" data-aud="business">
         <div class="msg me">Why is Truck 2 on Watch?</div>
         <div class="msg bot"><span class="who">JAZ</span>Its coolant temperature has been running hotter on long climbs for two weeks. That's an early sign on this engine. Nothing to book yet; I'll flag it if it keeps rising.</div>
         <div class="msg me">OK. Anything due this month?</div>
