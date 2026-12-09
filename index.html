@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jazari | Hands-off maintenance for small fleets</title>
-  <meta name="description" content="Jazari watches every vehicle in your fleet, decides when it needs service, books it with your own mechanic and sends them the data. You just approve." />
+  <title>Jazari | Car health for drivers, hands-off maintenance for fleets</title>
+  <meta name="description" content="Jazari keeps cars and fleets healthy. Personal: a free weekly health report for your own car. Business: Jaz watches every vehicle, books service with your own mechanic and sends them the data." />
   <meta property="og:title" content="Jazari | Hands-off maintenance for small fleets" />
   <meta property="og:description" content="We don't just tell you a truck needs work. We book it, and your mechanic gets the data." />
   <meta property="og:url" content="https://jazariai.com/" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#1d0f2e" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -131,7 +132,30 @@
     .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:32px}
     .foot .lockup .wordmark{font-size:22px;color:var(--ink)}
 
+    /* Personal / Business switch */
+    .aud-switch{display:inline-flex;background:rgba(244,238,252,.08);border:1px solid rgba(244,238,252,.18);border-radius:999px;padding:4px}
+    .aud-switch button{font:600 14px var(--text);border:0;background:none;color:var(--on-dark-mute);padding:8px 16px;border-radius:999px;cursor:pointer}
+    .aud-switch button[aria-pressed="true"]{background:var(--on-dark);color:var(--plum-900)}
+    body[data-aud="personal"] [data-aud="business"],body[data-aud="business"] [data-aud="personal"]{display:none!important}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+    .plan.top{border:2px solid var(--violet-strong)}
+    .plan .tier{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+    .plan h3{margin:10px 0 4px;font-size:26px}
+    .plan .price{font:600 18px var(--text);color:var(--violet-strong)}
+    .plan .price.soon{color:var(--mute);font-weight:500}
+    .plan .blurb{color:var(--mute);font-size:15px;margin-top:8px}
+    .plan ul{margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+    .plan li{padding:6px 0 6px 24px;position:relative;border-top:1px solid var(--line)}
+    .plan li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:6px;border-left:2px solid var(--violet-strong);border-bottom:2px solid var(--violet-strong);transform:rotate(-45deg)}
+    .plan li.inherit{color:var(--mute)}
+    .plan li.inherit::before{border-color:var(--brass)}
+    .plans-switch{margin-bottom:28px;background:var(--panel-2);border-color:var(--line)}
+    .plans-switch button{color:var(--mute)}
+    .plans-switch button[aria-pressed="true"]{background:var(--violet-strong);color:#fff}
+
     @media (max-width:900px){
+      .plans{grid-template-columns:1fr}
       .hero-grid,.jaz,.pilot{grid-template-columns:1fr}
       .steps{grid-template-columns:1fr 1fr}
       .roles,.promise,.compare{grid-template-columns:1fr}
@@ -142,7 +166,7 @@
     @media (max-width:560px){.steps{grid-template-columns:1fr}}
   </style>
 </head>
-<body>
+<body data-aud="business">
 
 <header class="hero">
   <div class="wrap">
@@ -151,21 +175,55 @@
         <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">Jazari</span>
       </a>
+      <div class="aud-switch" role="group" aria-label="Show Jazari for">
+        <button type="button" data-set-aud="personal">Personal</button>
+        <button type="button" data-set-aud="business">Business</button>
+      </div>
       <div class="navlinks">
         <a href="#how">How it works</a>
-        <a href="#who">Who it's for</a>
+        <a href="#plans">Plans</a>
         <a href="#jaz">Meet Jaz</a>
-        <a class="btn btn-brass" href="#pilot">Join the pilot</a>
+        <a class="btn btn-brass" href="#join" data-aud="business">Join the pilot</a>
+        <a class="btn btn-brass" href="#join" data-aud="personal">Join the beta</a>
       </div>
     </nav>
 
-    <div class="hero-grid">
+    <div class="hero-grid" data-aud="personal">
       <div>
-        <p class="eyebrow">Maintenance for small fleets</p>
+        <p class="eyebrow">Jazari Personal</p>
+        <h1 style="margin-top:18px">Know your car's health <em>before the warning light.</em></h1>
+        <p class="lede">Plug a small adapter into your car, drive like normal, and get a free weekly report on your car's health and your driving.</p>
+        <div class="cta-row">
+          <a class="btn btn-brass" href="#join">Join the beta</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Free for your own car, or your family's cars.</p>
+      </div>
+
+      <div class="device" role="img" aria-label="Example of the Jazari app: a weekly report for one car with a health check and driving notes">
+        <div class="device-top">
+          <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+          <div><b>Your weekly report</b><small>2021 BMW 4 Series</small></div>
+        </div>
+        <div class="fleet">
+          <div class="veh"><span>Engine health<small>no issues found</small></span><span class="pill ok">OK</span></div>
+          <div class="veh"><span>Battery and charging<small>voltage dipping on cold starts</small></span><span class="pill watch">WATCH</span></div>
+          <div class="veh"><span>Driving this week<small>6 drives &middot; 142 mi</small></span><span class="pill ok">OK</span></div>
+          <div class="veh"><span>Harsh braking<small>2 events, down from 5</small></span><span class="pill ok">BETTER</span></div>
+        </div>
+        <div class="bubble">
+          Your battery voltage is dipping lower than usual on cold mornings. Nothing urgent yet, but <b>have it tested</b> at your next oil change.
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-grid" data-aud="business">
+      <div>
+        <p class="eyebrow">Jazari Business</p>
         <h1 style="margin-top:18px">Your fleet's maintenance, <em>handled.</em></h1>
         <p class="lede">Jazari watches every vehicle, decides when it needs service, books it with your own mechanic and sends them the data. You just approve.</p>
         <div class="cta-row">
-          <a class="btn btn-brass" href="#pilot">Join the pilot</a>
+          <a class="btn btn-brass" href="#join">Join the pilot</a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
         <p class="hero-note">Built for mixed-brand fleets of 5 to 50 vehicles.</p>
@@ -193,7 +251,20 @@
 
 <main>
   <section id="how">
-    <div class="wrap">
+    <div class="wrap" data-aud="personal">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 style="margin-top:14px">Set it up once. Then just drive.</h2>
+        <p>No logging, no buttons to remember. The app quietly records each drive and tells you once a week what it found.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h3>Plug in</h3><p>A small Bluetooth adapter goes in your car's diagnostic port, usually under the steering wheel.</p></div>
+        <div class="step"><span class="num">02</span><h3>Drive like normal</h3><p>The Jazari app records drives on its own. Distance and speed come from the car, not GPS.</p></div>
+        <div class="step"><span class="num">03</span><h3>Get your weekly report</h3><p>Engine and battery health, plus harsh braking, hard acceleration and other habits worth knowing about.</p></div>
+        <div class="step"><span class="num">04</span><h3>Add Jaz when you want</h3><p>Upgrade to chat with Jaz, keep your maintenance on track and send your mechanic the data.</p></div>
+      </div>
+    </div>
+    <div class="wrap" data-aud="business">
       <div class="section-head">
         <p class="eyebrow">How it works</p>
         <h2 style="margin-top:14px">We don't just tell you a truck needs work. We book it.</h2>
@@ -208,7 +279,7 @@
     </div>
   </section>
 
-  <section id="who" class="band">
+  <section id="who" class="band" data-aud="business">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Who it's for</p>
@@ -243,6 +314,7 @@
         <p class="eyebrow">Meet Jaz</p>
         <h2 style="margin-top:14px">The AI that runs maintenance for you.</h2>
         <p>Jaz talks to owners, drivers and mechanics in plain language. Ask what's going on with a truck, what a repair will involve, or what's due next month.</p>
+        <p>Jaz comes with Personal Plus and Pro, and Business Team and Fleet.</p>
         <p>Jaz is named for Ismail al-Jazari, the 12th-century engineer who wrote the book on machines that look after themselves.</p>
       </div>
       <div class="chat" aria-label="Example conversation with Jaz">
@@ -254,7 +326,7 @@
     </div>
   </section>
 
-  <section class="band">
+  <section class="band" data-aud="business">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Why Jazari</p>
@@ -273,11 +345,62 @@
     </div>
   </section>
 
-  <section>
+  <section id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Plans</p>
+        <h2 style="margin-top:14px">Start free. Add Jaz when you're ready.</h2>
+        <p>Every account is Personal or Business. The free plans are open now; paid plans are coming soon.</p>
+      </div>
+      <div class="aud-switch plans-switch" role="group" aria-label="Show plans for">
+        <button type="button" data-set-aud="personal">Personal</button>
+        <button type="button" data-set-aud="business">Business</button>
+      </div>
+
+      <div class="plans" data-aud="personal">
+        <div class="plan">
+          <span class="tier">Personal</span><h3>Free</h3><span class="price">Free</span>
+          <p class="blurb">For your own car, or your family's cars.</p>
+          <ul><li>Automatic drive recording</li><li>Weekly report</li><li>Vehicle health checks</li><li>Drive details and trends</li><li>Multiple cars</li><li>Import drive files</li></ul>
+        </div>
+        <div class="plan">
+          <span class="tier">Personal</span><h3>Plus</h3><span class="price soon">Coming soon</span>
+          <p class="blurb">Jaz keeps your car's maintenance on track.</p>
+          <ul><li class="inherit">Everything in Free</li><li>Chat with Jaz</li><li>Maintenance reminders and booking</li><li>Walkarounds</li><li>Saved mechanics</li></ul>
+        </div>
+        <div class="plan top">
+          <span class="tier">Personal</span><h3>Pro</h3><span class="price soon">Coming soon</span>
+          <p class="blurb">Everything Jaz can do for a driver.</p>
+          <ul><li class="inherit">Everything in Plus</li><li>Jaz finds mechanics near you</li></ul>
+        </div>
+      </div>
+
+      <div class="plans" data-aud="business">
+        <div class="plan">
+          <span class="tier">Business</span><h3>Starter</h3><span class="price">Free</span>
+          <p class="blurb">See the health of every vehicle you run.</p>
+          <ul><li>Automatic drive recording</li><li>Weekly fleet report</li><li>Vehicle health checks</li><li>Drive details and trends</li><li>Fleet view</li><li>Import drive files</li></ul>
+        </div>
+        <div class="plan">
+          <span class="tier">Business</span><h3>Team</h3><span class="price soon">Coming soon</span>
+          <p class="blurb">Jaz runs maintenance with your drivers and mechanic.</p>
+          <ul><li class="inherit">Everything in Starter</li><li>Chat with Jaz</li><li>Maintenance booking with approvals</li><li>Driver walkarounds</li><li>Saved mechanics</li><li>Invite drivers</li></ul>
+        </div>
+        <div class="plan top">
+          <span class="tier">Business</span><h3>Fleet</h3><span class="price soon">Coming soon</span>
+          <p class="blurb">Hands-off maintenance for the whole fleet.</p>
+          <ul><li class="inherit">Everything in Team</li><li>Jaz finds mechanics near each vehicle</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Our data promise</p>
         <h2 style="margin-top:14px">Your data stays yours.</h2>
+        <p data-aud="personal">Personal Free is free because your drive data helps train Jazari. We tell you that up front, and you can delete it anytime.</p>
       </div>
       <div class="promise">
         <div><h3>No GPS</h3><p>Distance and speed come from the vehicle itself. We don't track where your drivers go.</p></div>
@@ -287,8 +410,26 @@
     </div>
   </section>
 
-  <section id="pilot" style="padding-top:24px">
-    <div class="wrap">
+  <section id="join">
+    <div class="wrap" data-aud="personal">
+      <div class="pilot">
+        <div>
+          <p class="eyebrow" style="color:var(--brass)">Personal beta</p>
+          <h2 style="margin-top:14px">Try Jazari on your own car.</h2>
+          <p>The Jazari app is in beta on iPhone. Tell us what you drive and we'll send you an invite.</p>
+          <div class="cta-row" style="margin-top:28px">
+            <a class="btn btn-brass" href="mailto:hello@jazariai.com?subject=Jazari%20personal%20beta&amp;body=Phone%20(iPhone%20or%20Android)%3A%0ACar%20(year%2C%20make%2C%20model)%3A%0A">Email hello@jazariai.com</a>
+          </div>
+        </div>
+        <div class="facts">
+          <div><b>Price</b> free</div>
+          <div><b>Cars</b> yours or your family's</div>
+          <div><b>Install</b> plug-in Bluetooth adapter</div>
+          <div><b>Location</b> never tracked</div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap" data-aud="business">
       <div class="pilot">
         <div>
           <p class="eyebrow" style="color:var(--brass)">Pilot program</p>
@@ -315,12 +456,12 @@
       <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
       <span class="wordmark">Jazari</span>
     </a>
-    <span>Hands-off maintenance for small fleets.</span>
+    <span>Car health for drivers. Hands-off maintenance for fleets.</span>
     <span>&copy; <span id="yr">2026</span> Jazari &middot; <a href="mailto:hello@jazariai.com">hello@jazariai.com</a></span>
   </div>
 </footer>
 
-<!-- The Jazari mark: brass gear, violet eight-point star, heartbeat line -->
+<!-- The Jazari mark (same as the phone app): brass gear, violet disc, white heartbeat line -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="mark">
@@ -332,15 +473,35 @@
         <use href="#tooth" transform="rotate(210 50 50)"/><use href="#tooth" transform="rotate(240 50 50)"/><use href="#tooth" transform="rotate(270 50 50)"/>
         <use href="#tooth" transform="rotate(300 50 50)"/><use href="#tooth" transform="rotate(330 50 50)"/>
       </g>
-      <circle cx="50" cy="50" r="31" fill="#2a1645"/>
-      <g fill="#7b4cd8">
-        <rect x="31" y="31" width="38" height="38" rx="2"/>
-        <rect x="31" y="31" width="38" height="38" rx="2" transform="rotate(45 50 50)"/>
-      </g>
+      <circle cx="50" cy="50" r="31" fill="#7b4cd8"/>
       <polyline points="27,52 39,52 44,40 50,62 56,46 60,52 73,52" fill="none" stroke="#f4eefc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </defs>
 </svg>
-<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  // Personal / Business: remembered in the URL (?for=personal) and on this device.
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var saved = null;
+    try { saved = localStorage.getItem("jazari-aud"); } catch (e) {}
+    function setAud(aud, remember) {
+      if (aud !== "personal" && aud !== "business") aud = "business";
+      document.body.setAttribute("data-aud", aud);
+      document.querySelectorAll("[data-set-aud]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-set-aud") === aud));
+      });
+      if (remember) {
+        try { localStorage.setItem("jazari-aud", aud); } catch (e) {}
+        var u = new URL(location.href); u.searchParams.set("for", aud);
+        history.replaceState(null, "", u);
+      }
+    }
+    setAud(params.get("for") || saved || "business", false);
+    document.querySelectorAll("[data-set-aud]").forEach(function (b) {
+      b.addEventListener("click", function () { setAud(b.getAttribute("data-set-aud"), true); });
+    });
+  })();
+</script>
 </body>
 </html>
